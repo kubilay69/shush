@@ -89,7 +89,7 @@ namespace Shush
         {
             if (settingsOpen) return;
             settingsOpen = true;
-            try { if (AskPin()) using (var w = new SettingsWindow(this)) w.ShowDialog(); }
+            try { using (var w = new SettingsWindow(this)) w.ShowDialog(); }
             finally { settingsOpen = false; }
         }
 
@@ -101,22 +101,6 @@ namespace Shush
             bool visible = meter.Visible;
             meter.Dispose(); meter = new MeterWindow(this); BuildMenu();
             if (visible) OpenMeter();
-        }
-
-        public bool AskPin()
-        {
-            if (Settings.PinHash.Length == 0) return true;
-            using (var w = new Form { Text = L.T("PIN"), FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterScreen, ClientSize = new Size(260, 104), MaximizeBox = false, MinimizeBox = false, TopMost = true })
-            {
-                var box = new TextBox { Location = new Point(12, 36), Width = 236, UseSystemPasswordChar = true };
-                var ok = new Button { Text = L.T("OK"), DialogResult = DialogResult.OK, Location = new Point(173, 68) };
-                w.Controls.Add(new Label { Text = L.T("PIN for the settings:"), Location = new Point(12, 12), AutoSize = true });
-                w.Controls.Add(box); w.Controls.Add(ok); w.AcceptButton = ok;
-                if (w.ShowDialog() != DialogResult.OK) return false;
-                if (Settings.CheckPin(box.Text.Trim())) return true;
-                MessageBox.Show(L.T("Wrong PIN 🙂"), L.T("Shush"));
-                return false;
-            }
         }
 
         void Tick(object sender, EventArgs e)

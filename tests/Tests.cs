@@ -23,7 +23,7 @@ namespace Shush
             try
             {
                 if (args.Length == 2 && args[0] == "--screenshots") { Screenshots(args[1]); return 0; }
-                Loudness(); Warnings(); Periods(); SavedSettings(); Pins(); AllMessages(); Translations(args[0]); Sounds(); WindowsOpen();
+                Loudness(); Warnings(); Periods(); SavedSettings(); AllMessages(); Translations(args[0]); Sounds(); WindowsOpen();
             }
             finally { if (Directory.Exists(Settings.Folder)) Directory.Delete(Settings.Folder, true); }
             Console.WriteLine("{0} passed, {1} failed", passed, failed);
@@ -68,22 +68,13 @@ namespace Shush
         static void SavedSettings()
         {
             var s = new Settings { Calibration = 92.5, SecondsAbove = 2.5, PauseSeconds = 30, Speak = false, Volume = 40, Language = "tr" };
-            s.Periods = Settings.ParsePeriods("10:00-11:00=81\n11:00-10:00=50 night"); s.SetPin("4711"); s.Save();
+            s.Periods = Settings.ParsePeriods("10:00-11:00=81\n11:00-10:00=50 night"); s.Save();
             var r = Settings.Load();
-            Check("settings survive", r.Calibration == 92.5 && r.SecondsAbove == 2.5 && r.PauseSeconds == 30 && !r.Speak && r.Volume == 40 && r.Language == "tr" && r.PeriodText() == s.PeriodText() && r.CheckPin("4711"));
+            Check("settings survive", r.Calibration == 92.5 && r.SecondsAbove == 2.5 && r.PauseSeconds == 30 && !r.Speak && r.Volume == 40 && r.Language == "tr" && r.PeriodText() == s.PeriodText());
             File.WriteAllText(Path.Combine(Settings.Folder, "settings.ini"), "calibration=NaN\npause_seconds=-5\nvolume=900\nperiod=junk\n???");
             r = Settings.Load();
             Check("bad values are harmless", r.Calibration == 100 && r.PauseSeconds == 3 && r.Volume == 100 && r.Periods.Count == 3);
             File.Delete(Path.Combine(Settings.Folder, "settings.ini"));
-        }
-
-        static void Pins()
-        {
-            var s = new Settings();
-            Check("no PIN by default", s.CheckPin("anything"));
-            s.SetPin("0042");
-            Check("PIN", s.CheckPin("0042") && !s.CheckPin("42") && !s.CheckPin("") && !s.PinHash.Contains("0042"));
-            s.PinHash = "broken"; Check("a broken PIN stays locked", !s.CheckPin("broken"));
         }
 
         static void AllMessages()
@@ -140,7 +131,7 @@ namespace Shush
 
         static List<Form> Build(string lang)
         {
-            var s = new Settings { Language = lang }; s.SetPin("1"); s.Save();
+            var s = new Settings { Language = lang }; s.Save();
             var app = new App(true, false, true); var meter = new MeterWindow(app);
             for (int i = 0; i < 200; i++) meter.Update(48 + 9 * Math.Sin(i / 9.0) + 5 * Math.Sin(i / 2.3) + (i > 150 ? 24 * Math.Min(1, (i - 150) / 20.0) : 0));
             return new List<Form> { meter, new SettingsWindow(app), new WelcomeWindow(),

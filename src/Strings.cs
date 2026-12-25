@@ -39,7 +39,6 @@ namespace Shush
             { "Seconds to wait after a warning:", "Uyarı bittikten sonra kaç sn beklesin:" },
             { "Read the warning aloud", "Uyarıyı sesli oku" },
             { "Windows has no English voice installed, so only the chime will play.", "Windows'ta Türkçe ses kurulu değil, bu yüzden yalnızca zil çalar." },
-            { "New PIN (empty = unchanged):", "Yeni PIN (boş = değişmesin):" }, { "Remove PIN", "PIN'i kaldır" },
             { "Tip: a quiet room should show about 35-40 dB and normal talking 55-60 dB. If not, change the calibration. A headset microphone is close to the mouth, so raise the limits a little.",
               "İpucu: Sessiz oda yaklaşık 35-40 dB, normal konuşma 55-60 dB görünmeli. Değilse kalibrasyonu değiştir. Kulaklık mikrofonu ağza yakındır, o yüzden sınırları biraz yükselt." },
             { "Save", "Kaydet" }, { "Warning history", "Uyarı geçmişi" }, { "Edit messages", "Mesajları düzenle" }, { "Exit Shush", "Uygulamayı kapat" }, { "Uninstall", "Kaldır" },
@@ -47,8 +46,6 @@ namespace Shush
             { "No warnings yet. 👍", "Henüz uyarı yok. 👍" },
             { "Save the file in Notepad, then press Save here to use your messages.", "Dosyayı Not Defteri'nde kaydet, sonra mesajların geçerli olması için burada Kaydet'e bas." },
             { "Stop Shush and never start it with Windows again?\n\nThe folder with its files will open so you can delete it.", "Uygulama kapansın ve bir daha Windows ile başlamasın mı?\n\nDosyalarının olduğu klasör açılır, onu silebilirsin." },
-            // PIN
-            { "PIN", "PIN" }, { "PIN for the settings:", "Ayarlar için PIN:" }, { "OK", "Tamam" }, { "Wrong PIN 🙂", "PIN yanlış 🙂" },
             // tray
             { "Open the meter", "Göstergeyi aç" }, { "{0}: {1:0} dB (limit {2})", "{0}: {1:0} dB (sınır {2})" },
             { "The microphone could not be opened. Is one plugged in? I'll keep trying.", "Mikrofon açılamadı. Takılı bir mikrofon var mı? Denemeye devam edeceğim." },
@@ -62,7 +59,7 @@ namespace Shush
             { "Shush shows a funny warning when the room gets too loud.", "Oda çok gürültülü olunca ekranda komik bir uyarı gösterir." },
             { "• It uses the microphone, but only measures how loud it is.\n• It never records or sends anything.\n• It starts with Windows and shows its icon next to the clock.\n• You can remove it any time in Settings.",
               "• Mikrofonu kullanır, ama yalnızca sesin ne kadar yüksek olduğunu ölçer.\n• Hiçbir şeyi kaydetmez ve göndermez.\n• Windows ile birlikte başlar, simgesi saatin yanında görünür.\n• İstediğin zaman Ayarlar'dan kaldırabilirsin." },
-            { "PIN for the settings (optional):", "Ayarlar için PIN (isteğe bağlı):" }, { "Install and start", "Kur ve başlat" }, { "Cancel", "Vazgeç" },
+            { "Install and start", "Kur ve başlat" }, { "Cancel", "Vazgeç" },
             { "Could not install, so it will run from here this time.\n\n{0}", "Kurulamadı, bu seferlik buradan çalışacak.\n\n{0}" },
         };
     }

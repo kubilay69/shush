@@ -23,10 +23,7 @@ namespace Shush
             bool update = File.Exists(Target) && StartsWithWindows();
             if (!update)
                 using (var w = new WelcomeWindow())
-                {
                     if (w.ShowDialog() != DialogResult.OK) return true;
-                    if (w.Pin.Length > 0) { var s = Settings.Load(); s.SetPin(w.Pin); s.Save(); }
-                }
             try
             {
                 Directory.CreateDirectory(Settings.Folder);
@@ -67,19 +64,15 @@ namespace Shush
 
     class WelcomeWindow : Form
     {
-        readonly TextBox pin = new TextBox { Location = new Point(250, 176), Width = 110, UseSystemPasswordChar = true };
-        public string Pin { get { return pin.Text.Trim(); } }
         public WelcomeWindow()
         {
             Text = L.T("Shush"); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen; ClientSize = new Size(470, 262); Font = new Font("Segoe UI", 9.5f); BackColor = Color.White;
+            StartPosition = FormStartPosition.CenterScreen; ClientSize = new Size(470, 226); Font = new Font("Segoe UI", 9.5f); BackColor = Color.White;
             Controls.Add(new Label { Text = L.T("Shush"), Font = new Font("Segoe UI", 18f, FontStyle.Bold), Location = new Point(14, 10), AutoSize = true });
             Controls.Add(new Label { Text = L.T("Shush shows a funny warning when the room gets too loud."), Location = new Point(18, 52), Size = new Size(440, 22) });
             Controls.Add(new Label { Text = L.T("• It uses the microphone, but only measures how loud it is.\n• It never records or sends anything.\n• It starts with Windows and shows its icon next to the clock.\n• You can remove it any time in Settings."), Location = new Point(18, 82), Size = new Size(440, 84) });
-            Controls.Add(new Label { Text = L.T("PIN for the settings (optional):"), Location = new Point(18, 179), AutoSize = true });
-            Controls.Add(pin);
-            var ok = new Button { Text = L.T("Install and start"), DialogResult = DialogResult.OK, Location = new Point(200, 218), Size = new Size(150, 32) };
-            var no = new Button { Text = L.T("Cancel"), DialogResult = DialogResult.Cancel, Location = new Point(358, 218), Size = new Size(98, 32) };
+            var ok = new Button { Text = L.T("Install and start"), DialogResult = DialogResult.OK, Location = new Point(200, 182), Size = new Size(150, 32) };
+            var no = new Button { Text = L.T("Cancel"), DialogResult = DialogResult.Cancel, Location = new Point(358, 182), Size = new Size(98, 32) };
             Controls.Add(ok); Controls.Add(no); AcceptButton = ok; CancelButton = no;
         }
     }

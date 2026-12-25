@@ -19,7 +19,6 @@ Kids shout when they play. Shush listens to how loud the room is, and when it st
 - **Doesn't interrupt the game.** The message never takes the keyboard focus. Games in exclusive full screen may cover it, but the voice still works.
 - **Ignores a single shout.** It has to be loud for 1.5 seconds on average, and there is a pause after each warning. You can change both.
 - **Says what you want.** *Settings → Edit messages* opens the list in Notepad.
-- **Can have a PIN**, so the settings stay the way you left them.
 
 ## Privacy
 

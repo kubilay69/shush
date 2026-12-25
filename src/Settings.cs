@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Security.Cryptography;
 using System.Text;
 
 namespace Shush
@@ -28,7 +27,6 @@ namespace Shush
         public bool Speak = true;
         public int Volume = 100;          // of the warning, in percent
         public string Language = "auto";
-        public string PinHash = "";       // empty: no PIN
 
         public static Settings Load()
         {
@@ -50,7 +48,6 @@ namespace Shush
                 else if (k == "speak") s.Speak = v != "0";
                 else if (k == "volume" && whole) s.Volume = (int)Clamp(i, 10, 100);
                 else if (k == "language") s.Language = v;
-                else if (k == "pin") s.PinHash = v;
                 else if (k == "period") periods.AppendLine(v);
             }
             var parsed = ParsePeriods(periods.ToString());
@@ -69,7 +66,6 @@ namespace Shush
             sb.AppendLine("speak=" + (Speak ? "1" : "0"));
             sb.AppendLine("volume=" + Volume);
             sb.AppendLine("language=" + Language);
-            sb.AppendLine("pin=" + PinHash);
             foreach (var p in Periods) sb.AppendLine("period=" + p.Name + "=" + p.Limit + (p.Night ? " night" : ""));
             File.WriteAllText(FilePath, sb.ToString(), Encoding.UTF8);
         }
@@ -114,25 +110,6 @@ namespace Shush
         {
             int minute = t.Hour * 60 + t.Minute;
             return Periods.Find(p => p.Contains(minute)) ?? Periods[Periods.Count - 1];
-        }
-
-        // The PIN only keeps kids out of the settings window. Anyone who can delete settings.ini can reset it.
-        public void SetPin(string pin)
-        {
-            if (pin.Length == 0) { PinHash = ""; return; }
-            var salt = new byte[16];
-            using (var r = RandomNumberGenerator.Create()) r.GetBytes(salt);
-            PinHash = Convert.ToBase64String(salt) + ":" + Hash(pin, salt);
-        }
-        public bool CheckPin(string pin)
-        {
-            if (PinHash.Length == 0) return true;
-            try { string[] p = PinHash.Split(':'); return p.Length == 2 && Hash(pin, Convert.FromBase64String(p[0])) == p[1]; }
-            catch (FormatException) { return false; }
-        }
-        static string Hash(string pin, byte[] salt)
-        {
-            using (var h = new Rfc2898DeriveBytes(pin, salt, 50000)) return Convert.ToBase64String(h.GetBytes(20));
         }
     }
 }

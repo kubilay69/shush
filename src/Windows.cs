@@ -62,8 +62,8 @@ namespace Shush
             Controls.Add(new Label { Text = L.T("Only the loudness is measured. Nothing is recorded."), ForeColor = Color.Gray, Font = new Font("Segoe UI", 8.5f), Location = new Point(12, 300), AutoSize = true });
             apply.Click += delegate
             {
-                int old = shown == null ? 0 : shown.Limit;
-                if (shown == null || !app.AskPin()) return;
+                if (shown == null) return;
+                int old = shown.Limit;
                 shown.Limit = (int)limitBox.Value;
                 try { app.Settings.Save(); } catch (Exception ex) { shown.Limit = old; MessageBox.Show(this, ex.Message, L.T("Could not save")); }
                 Invalidate();
@@ -164,9 +164,6 @@ namespace Shush
             var volume = new TrackBar { Minimum = 10, Maximum = 100, TickFrequency = 10, Value = s.Volume, Location = new Point(270, y - 4), Width = 212 }; Controls.Add(volume); y += 40;
             if (!Speaker.HasVoice(L.Current)) { Controls.Add(new Label { Text = L.T("Windows has no English voice installed, so only the chime will play."), Location = new Point(12, y), Size = new Size(468, 20), ForeColor = Color.Firebrick }); y += 26; }
 
-            var pin = new TextBox { UseSystemPasswordChar = true };
-            var noPin = new CheckBox { Text = L.T("Remove PIN"), Location = new Point(360, y - 1), AutoSize = true, Visible = s.PinHash.Length > 0 }; Controls.Add(noPin);
-            Row("New PIN (empty = unchanged):", pin, 240, 100);
             Controls.Add(new Label { Text = L.T("Tip: a quiet room should show about 35-40 dB and normal talking 55-60 dB. If not, change the calibration. A headset microphone is close to the mouth, so raise the limits a little."), Location = new Point(12, y), Size = new Size(468, 56), ForeColor = Color.DimGray }); y += 60;
 
             Button history = AddButton("Warning history", 12, 150), messages = AddButton("Edit messages", 170, 150); y += 40;
@@ -184,7 +181,6 @@ namespace Shush
                 if (parsed.Count == 0 || parsed.Count != lines) { MessageBox.Show(this, L.T("Some lines could not be read. Example:\n08:00-20:00=75\n\nLimits can be 30 to 120 dB."), L.T("Could not save")); return; }
                 s.Periods = parsed; s.Calibration = (double)calibration.Value; s.SecondsAbove = (double)seconds.Value; s.PauseSeconds = (int)pause.Value;
                 s.Speak = speak.Checked; s.Volume = volume.Value; s.Language = codes[language.SelectedIndex];
-                if (noPin.Checked) s.SetPin(""); else if (pin.Text.Trim().Length > 0) s.SetPin(pin.Text.Trim());
                 try { s.Save(); Close(); app.SettingsChanged(); } catch (Exception ex) { MessageBox.Show(this, ex.Message, L.T("Could not save")); }
             };
             history.Click += delegate { if (File.Exists(App.HistoryFile)) OpenInNotepad(App.HistoryFile); else MessageBox.Show(this, L.T("No warnings yet. 👍"), L.T("Shush")); };
