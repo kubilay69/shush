@@ -29,13 +29,13 @@ Kids shout when they play. Shush listens to how loud the room is, and when it st
 
 ## Get it
 
-There is no ready-made download yet. Building it takes a few seconds and needs nothing but Windows 10 or 11:
+**[Download Shush.exe](https://github.com/kubilay69/shush/releases/latest/download/Shush.exe)** and start it. It needs Windows 10 or 11, asks before it installs itself for your user account, and needs no administrator rights.
 
-1. Download this repository (*Code → Download ZIP*) and unpack it.
-2. Double-click `build.bat`.
-3. Start `bin\Shush.exe`. It asks before it installs itself for your user account; no administrator rights are needed.
+The file is not signed, so Windows may say *"Windows protected your PC"* or *"unknown publisher"*. If you trust it, choose *More info → Run anyway*. If you would rather not, build it yourself: download this repository (*Code → Download ZIP*), unpack it, double-click `build.bat` and start `bin\Shush.exe`. That takes a few seconds and needs nothing but Windows.
 
-To run it without installing: `bin\Shush.exe --portable`
+To update, download the new version and start it. Your settings stay.
+
+To run it without installing: `Shush.exe --portable`
 
 If the meter stays at 0, open Windows *Settings → Privacy & security → Microphone* and turn on **Let desktop apps access your microphone**.
 
