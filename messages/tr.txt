@@ -1,0 +1,18 @@
+# seviye|mesaj    1 = nazik, 2 = ciddi, 3 = son uyarı, N = gece
+1|Hop hop! Biraz sesini kısalım şampiyon.
+1|Mikrofon seni zaten duyuyor, bağırmana gerek yok.
+1|Arkadaşların sağır değil, biraz daha sessiz lütfen.
+1|Ses seviyesi kırmızıya çıktı, sakin ol kaptan.
+1|Komşular da oyuna katıldı sanki, biraz yavaş.
+2|Desibel ölçer terlemeye başladı, biraz kıs sesini!
+2|Bu ses tonuyla maç kazanılmaz, sakin kafa kazanır.
+2|Evdeki herkes senin takımında değil, sessiz ol lütfen.
+2|Duvarlar titredi! Bir tık aşağı lütfen.
+2|Evdekiler bile skoru öğrendi, biraz kıs sesini!
+3|Dikkat dikkat! Büyükler birazdan geliyor, sakin ol!
+3|Ayak sesleri duyuluyor. Hemen sessiz moda geç!
+3|Son uyarı! Oyunun selameti için sesini kıs.
+3|Geliyorlar! Kulaklığı değil, sesini kıs.
+N|Saat geç oldu, herkes uyuyor. Fısıltı modunu aç lütfen.
+N|Gece modu! Ninja gibi sessiz oyna.
+N|Gece yarısı bağıran oyuncu en kolay yakalanan oyuncudur. Sessiz!

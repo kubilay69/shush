@@ -1,0 +1,18 @@
+# level|message    1 = friendly, 2 = serious, 3 = last warning, N = night
+1|Whoa there, champ! Let's turn it down a little.
+1|The microphone can already hear you. No need to shout.
+1|Your friends aren't deaf. A bit quieter, please.
+1|Volume in the red zone. Easy, captain.
+1|I think the neighbours just joined your team. Softer, please.
+2|My decibel meter is starting to sweat. Turn it down!
+2|Nobody wins a match by shouting. Cool heads do.
+2|Not everyone in this house is on your team. Quiet, please.
+2|The walls just shook! One notch down, please.
+2|The whole house knows the score now. Turn it down!
+3|Attention! The grown-ups are on their way. Stay calm!
+3|I hear footsteps. Switch to silent mode, now!
+3|Final warning! For the sake of your game, lower your voice.
+3|They're coming! Turn down your voice, not your headset.
+N|It's late and everyone is asleep. Whisper mode, please.
+N|Night mode! Play like a ninja: silently.
+N|A player who shouts at midnight is the easiest one to catch. Shush!
